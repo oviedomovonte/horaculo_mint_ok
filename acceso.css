@@ -1,0 +1,94 @@
+/* Horáculo · pantalla de acceso */
+/* Marca · versión verde (guía D) */
+:root{
+  --bosque:#0A2825; --verde:#0BBEA3; --verde-osc:#0A6E60; --menta:#5FD9C4;
+  --niebla:#F1F1F1; --blanco:#FFFFFF; --gris:#4A5F5B; --gris-claro:#8CACA6;
+  --coral:#D6455F; --exito:#0A6E60; --ambar:#B06E00;
+  --iso-ratio:2447/2327;
+  --fondo:#F5F8F7; --linea:#E9ECEC;
+  /* Texto legible encima del verde sólido, y el verde que sirve como texto sobre claro */
+  --sobre-verde:#0A2825; --verde-texto:var(--verde-osc); --verde-hover:#0AA78F;
+  /* Un color por rol */
+  --rol-billing:#0BBEA3; --rol-admin:#B06E00; --rol-super:#3D7BF7; --rol-colab:#D6455F;
+  /* Puntos de persona y de equipo */
+  --acento-1:#0BBEA3; --acento-2:#0A6E60; --acento-3:#D6455F; --acento-4:#3D7BF7; --acento-5:#B06E00;
+}
+:root{
+    --iso:url("assets/img/horaculo-isotipo-verde.svg");
+    --borde:color-mix(in srgb, var(--bosque) 14%, transparent);
+    --font:Montserrat,system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.1,1);
+    --r:12px; --sombra:0 1px 2px color-mix(in srgb, var(--bosque) 6%, transparent); --sombra-alta:0 20px 40px color-mix(in srgb, var(--bosque) 10%, transparent);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bosque);color:var(--bosque);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased;transition:background-color 400ms var(--ease)}
+  body.en-app{background:var(--fondo)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:700}
+  a{color:var(--verde-texto);text-decoration:none}
+  a:hover{color:var(--verde-osc)}
+  ::selection{background:var(--menta);color:var(--bosque)}
+  :focus-visible{outline:2px solid var(--menta);outline-offset:3px;border-radius:4px}
+  .num{font-variant-numeric:tabular-nums}
+  [hidden]{display:none!important}
+  .iso{display:block;aspect-ratio:var(--iso-ratio);background-color:currentColor;-webkit-mask:var(--iso) center/contain no-repeat;mask:var(--iso) center/contain no-repeat}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Pantalla de acceso (tomada de acceso.css) ---------- */
+  #screen-login{animation:aparece 300ms var(--ease)}
+  #screen-login.saliendo{opacity:0;transform:scale(.985);transition:opacity 360ms var(--ease),transform 360ms var(--ease)}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+  .acc{position:relative;min-height:100vh;overflow:hidden;background:var(--bosque);color:var(--niebla);display:flex;flex-direction:column;padding:0 clamp(20px,5vw,72px)}
+  .acc-iso{position:absolute;left:-14vw;top:-10vh;height:128vh;aspect-ratio:var(--iso-ratio);background-color:var(--menta);opacity:.06;pointer-events:none;-webkit-mask:var(--iso) center/contain no-repeat;mask:var(--iso) center/contain no-repeat}
+  .acc-glow{position:absolute;right:-10vw;bottom:-30vh;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb, var(--verde) 22%, transparent),color-mix(in srgb, var(--verde) 0%, transparent));pointer-events:none}
+  .acc-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0}
+  .acc-brand{display:flex;align-items:center;gap:10px;color:var(--blanco);font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .acc-brand .iso{width:22px;color:var(--verde)}
+  .acc-back{font-size:14px;font-weight:500;color:var(--gris-claro);transition:color 160ms}
+  .acc-back:hover{color:var(--niebla)}
+  .acc-main{position:relative;z-index:1;flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(40px,6vw,96px);padding:clamp(24px,5vh,64px) 0}
+  .acc-intro{flex:1 1 440px;min-width:0;max-width:720px;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)}
+  .acc-intro h1{margin:0;font-weight:700;font-size:clamp(44px,7.2vw,112px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+  .acc-intro h1 span{color:var(--menta)}
+  .acc-intro p{margin:0;max-width:30em;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:var(--gris-claro);text-wrap:pretty}
+  .card{position:relative;z-index:2;flex:0 1 440px;width:100%;max-width:460px;margin-left:auto;background:var(--blanco);color:var(--bosque);border-radius:20px;padding:clamp(28px,3.4vw,44px);box-shadow:0 1px 2px rgba(0,0,0,.2),0 40px 80px rgba(0,0,0,.5)}
+  .card-body{display:flex;flex-direction:column;gap:24px}
+  .card-head{display:flex;flex-direction:column;gap:8px}
+  .eyebrow{font-size:14px;font-weight:600;color:var(--verde-texto)}
+  .card h2{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:700}
+  .card-head p,.card-done p{margin:0;font-size:15px;line-height:1.5;color:var(--gris)}
+  .sso{display:flex;flex-direction:column;gap:18px}
+  .sso-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .btn-sso{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--borde);background:var(--blanco);color:var(--bosque);font:600 14px var(--font);transition:border-color 160ms,background-color 160ms}
+  .btn-sso:hover{border-color:var(--bosque);background-color:#F7F7F8}
+  .divider{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--gris)}
+  .divider span{flex:1;height:1px;background:color-mix(in srgb, var(--bosque) 10%, transparent)}
+  #form{display:flex;flex-direction:column;gap:18px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .label{font-size:14px;font-weight:600}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .label-row a{font-size:13px;font-weight:600}
+  .field input{width:100%;height:50px;padding:0 16px;border-radius:10px;border:1px solid color-mix(in srgb, var(--bosque) 18%, transparent);background:var(--blanco);font:500 15px var(--font);color:var(--bosque);outline:none;transition:border-color 160ms,box-shadow 160ms}
+  .field input::placeholder{color:var(--gris-claro)}
+  .field input:focus{border-color:var(--verde);box-shadow:0 0 0 4px color-mix(in srgb, var(--verde) 14.0%, transparent)}
+  .pw{position:relative;display:block}
+  .pw input{padding-right:84px}
+  .pw button{position:absolute;right:6px;top:6px;height:38px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--gris);font:600 13px var(--font)}
+  .pw button:hover{background:var(--niebla);color:var(--bosque)}
+  .error{margin:0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb, var(--verde) 8%, transparent);color:var(--verde-osc);font-size:13px;font-weight:500;line-height:1.4}
+  .btn-primary{margin-top:4px;height:54px;border:0;border-radius:10px;color:var(--sobre-verde);background-color:var(--verde);background-image:linear-gradient(var(--verde-hover),var(--verde-hover));background-repeat:no-repeat;background-size:0% 100%;font:600 16px var(--font);transition:background-size 320ms var(--ease),transform 160ms}
+  .btn-primary:hover{background-size:100% 100%}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary:disabled{cursor:progress}
+  .switch{margin:0;padding-top:20px;border-top:1px solid color-mix(in srgb, var(--bosque) 8%, transparent);font-size:14px;color:var(--gris);text-align:center}
+  .switch a{font-weight:600}
+  .card-done{display:flex;flex-direction:column;gap:20px;min-height:380px;justify-content:center}
+  .done-check{width:56px;height:56px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+  .bar{display:block;height:4px;border-radius:2px;background:var(--niebla);overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--verde);transition:width 1.3s var(--ease)}
+  .card-done > button{font-size:14px;font-weight:600;align-self:flex-start;border:0;background:none;padding:0;color:var(--verde-texto);text-decoration:underline;text-underline-offset:3px}
+  .acc-foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:24px 0 28px;font-size:13px;color:var(--gris-claro);border-top:1px solid color-mix(in srgb, var(--niebla) 8%, transparent)}
+  .acc-foot a{color:var(--gris-claro);transition:color 160ms}
+  .acc-foot a:hover{color:var(--niebla)}
+  .acc-foot > span:first-child a{color:var(--niebla)}
+  .acc-legal{display:flex;flex-wrap:wrap;gap:12px 26px}
